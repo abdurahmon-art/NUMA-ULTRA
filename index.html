@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101019">
+  <title>NUMA ULTRA — Xarajat daftarim</title>
+  <link rel="icon" type="image/jpeg" href="icon.jpg">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #f5f4fc;
+      background: #101019;
+
+      --muted: #b5b2c9;
+      --line: #ffffff1b;
+      --purple: #c7b2ff;
+      --cyan: #92e7e4;
+      --pink: #ffabc3;
+      --panel: #1b1b29;
+      --input: #13131e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 88% 0%, #52336440, transparent 43%),
+        radial-gradient(ellipse at 5% 55%, #25395535, transparent 42%),
+        #101019;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button, summary { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1320px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Yuqori panel */
+    .topbar {
+      background: #151520e8;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner,
+    .brand,
+    .profile,
+    .page-heading,
+    .date-tools,
+    .calendar,
+    .section-heading {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar-inner {
+      min-height: 62px;
+      justify-content: space-between;
+    }
+
+    .brand { gap: 9px; }
+
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      overflow: hidden;
+      border-radius: 50%;
+      color: #252037;
+      background: linear-gradient(140deg, var(--cyan), var(--purple));
+      box-shadow: 0 0 0 1px #c8aaff66, 0 0 16px #9871ef36;
+      font-weight: 800;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      grid-area: 1 / 1;
+    }
+
+    .logo span { grid-area: 1 / 1; }
+
+    .brand > strong {
+      font-size: 25px;
+      letter-spacing: -1.6px;
+    }
+
+    .badge {
+      padding: 4px 6px;
+      border: 1px solid #9c8ac5;
+      border-radius: 6px;
+      color: #ddcfff;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 1px;
+    }
+
+    .profile {
+      gap: 9px;
+      font-size: 14px;
+      color: #dbd8e6;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      border-radius: 10px;
+      color: #242132;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      font-weight: 750;
+    }
+
+    /* Daftar */
+    main { padding-block: 23px 46px; }
+
+    .page-heading, .section-heading {
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .page-heading { margin-bottom: 18px; }
+
+    h1 {
+      font-size: clamp(29px, 3vw, 42px);
+      letter-spacing: -0.065em;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(20px, 1.6vw, 25px);
+      letter-spacing: -0.045em;
+    }
+
+    #date-caption {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .date-tools { gap: 7px; }
+
+    .calendar, .quiet {
+      background: #262534;
+      border: 1px solid #ffffff22;
+      border-radius: 10px;
+    }
+
+    .calendar button, .calendar input {
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+    }
+
+    .calendar input { font-size: 13px; }
+    .calendar button { font-size: 21px; line-height: 1; }
+    .quiet { padding: 9px 13px; color: var(--purple); }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+      gap: 17px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      min-width: 0;
+    }
+
+    .panel, .hero {
+      border: 1px solid var(--line);
+      border-radius: 21px;
+    }
+
+    .panel {
+      padding: 21px 23px;
+      background: linear-gradient(137deg, #222231, #1a1a27 85%);
+      box-shadow: 0 8px 25px #08081127;
+    }
+
+    /* 3D hamyon va tangalar */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: 150px;
+      border-color: #a48cc44d;
+      background:
+        radial-gradient(ellipse at 88% 78%, #58649177, transparent 43%),
+        linear-gradient(110deg, #28253b, #433259 69%, #393651);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: repeating-radial-gradient(
+        ellipse at 100% 145%,
+        transparent 0 13px,
+        #d9beff0e 14px,
+        transparent 15px 23px
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 72%;
+      padding: 18px 25px;
+    }
+
+    .hero h2 {
+      color: #e1d7ef;
+      font-size: 15px;
+      font-weight: 550;
+      letter-spacing: 0;
+    }
+
+    #balance {
+      display: block;
+      margin: 5px 0 9px;
+      font-size: clamp(33px, 3.8vw, 58px);
+      letter-spacing: -0.065em;
+      line-height: 1.04;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #count {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #eadcf9;
+      border: 1px solid #d4bde448;
+      background: #281d3566;
+    }
+
+    .sculpture {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      width: 155px;
+      height: 112px;
+      pointer-events: none;
+      transform:
+        translateY(-50%)
+        perspective(550px)
+        rotateY(var(--angle, 0deg));
+      transition: transform 180ms ease-out;
+    }
+
+    .wallet {
+      position: absolute;
+      top: 24px;
+      left: 10px;
+      width: 116px;
+      height: 72px;
+      border: 1px solid #f0deff;
+      border-radius: 14px;
+      transform: rotate(-13deg) skewY(-4deg);
+      background: linear-gradient(145deg, #e0ccff, #a083d1 49%, #625581);
+      box-shadow:
+        2px 3px #7b659a,
+        4px 6px #57496c,
+        6px 9px #44384f,
+        12px 16px 19px #160e2966;
+    }
+
+    .bank-card {
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      width: 79%;
+      height: 10px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(#d2fff4, #78adb8);
+    }
+
+    .wallet b {
+      position: absolute;
+      left: 13px;
+      bottom: 13px;
+      color: #f8f0ff;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+    }
+
+    .clasp {
+      position: absolute;
+      top: 27px;
+      right: -3px;
+      width: 31px;
+      height: 20px;
+      border: 1px solid #e0c6ef;
+      border-radius: 8px 3px 3px 8px;
+      background:
+        radial-gradient(circle at 28% 50%, white 0 2px, transparent 3px),
+        linear-gradient(135deg, #dfd3fc, #806997);
+    }
+
+    .coin {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 3px solid #d6f7f0;
+      border-radius: 50%;
+      color: #386c70;
+      background: linear-gradient(145deg, #defff4, #82c7c5);
+      box-shadow: 1px 2px #78a5a9, 2px 4px #577b86, 3px 6px #466271;
+      animation: coin-float 4s ease-in-out infinite;
+    }
+
+    .coin-one {
+      top: 8px;
+      right: 0;
+      --coin-tilt: 18deg;
+    }
+
+    .coin-two {
+      right: 20px;
+      bottom: 2px;
+      width: 30px;
+      height: 30px;
+      --coin-tilt: -23deg;
+      animation-delay: -1.8s;
+    }
+
+    @keyframes coin-float {
+      0%, 100% { transform: translateY(0) rotate(var(--coin-tilt)) scaleX(0.84); }
+      50% { transform: translateY(-5px) rotate(var(--coin-tilt)) scaleX(0.9); }
+    }
+
+    /* Xarajatlar jadvali */
+    .section-heading {
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    #search {
+      width: min(205px, 100%);
+      padding: 9px 11px;
+      border: 1px solid #494558;
+      border-radius: 10px;
+      background: var(--input);
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 5px;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .name-col { width: 39%; }
+    .category-col { width: 23%; }
+    .delete-col { width: 43px; }
+
+    th:nth-child(3), td:nth-child(3) { text-align: right; }
+    th:first-child, td:first-child { padding-left: 0; }
+    td:last-child { padding-right: 0; text-align: right; }
+
+    td {
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+
+    td:first-child, td:nth-child(3) { font-weight: 650; }
+
+    td:nth-child(3) {
+      color: #f2e6f5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:hover { background: #ffffff04; }
+
+    .category-tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--ink) 12%, transparent);
+    }
+
+    .delete-button {
+      display: inline-grid;
+      place-items: center;
+      width: 33px;
+      height: 33px;
+      color: var(--pink);
+      background: #f899b00b;
+      border: 1px solid #ef99b724;
+      border-radius: 9px;
+      transition: background 150ms, border-color 150ms;
+    }
+
+    .delete-button:hover {
+      background: #ff8eb525;
+      border-color: #ffabc377;
+    }
+
+    .delete-button svg { width: 16px; height: 16px; }
+
+    .fresh-row {
+      animation: row-glow 1.1s ease-out;
+    }
+
+    @keyframes row-glow {
+      from { background: #98e6d72b; }
+      to { background: transparent; }
+    }
+
+    .empty {
+      padding: 18px 0 5px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Kiritish shakli */
+    .composer { border-color: #ad96cd48; }
+
+    form {
+      display: grid;
+      gap: 7px;
+      margin-top: 17px;
+    }
+
+    form label {
+      font-size: 13px;
+      color: #dad2e2;
+    }
+
+    form input, form select {
+      width: 100%;
+      min-width: 0;
+      margin-bottom: 5px;
+      padding: 11px 12px;
+      border: 1px solid #4d465d;
+      border-radius: 10px;
+      background: var(--input);
+    }
+
+    .save, .danger, .cancel {
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-weight: 700;
+    }
+
+    .save {
+      margin-top: 4px;
+      color: #251b34;
+      border: 1px solid #e1d2ff;
+      background: linear-gradient(105deg, #deccff, #b8a2ef 76%, #aabbe9);
+      transition: filter 160ms, box-shadow 160ms;
+    }
+
+    .save:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 3px 18px #ad93ff29;
+    }
+
+    #status {
+      margin-top: 10px;
+      color: var(--mint);
+      font-size: 13px;
+    }
+
+    #status:empty { display: none; }
+
+    /* Tahlil */
+    summary { font-size: 17px; font-weight: 650; }
+    h3 { margin: 21px 0 9px; font-size: 15px; }
+
+    .ring {
+      display: grid;
+      place-items: center;
+      width: 116px;
+      height: 116px;
+      margin: 13px auto;
+      border-radius: 50%;
+      background: #373644;
+    }
+
+    .ring-center {
+      display: grid;
+      place-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #1d1d29;
+      text-align: center;
+    }
+
+    .ring-center strong { font-size: 26px; }
+    .ring-center small, .chart-day small { color: var(--muted); }
+
+    #breakdown {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    #breakdown li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 0;
+      font-size: 13px;
+    }
+
+    #breakdown strong { margin-left: auto; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    #week-total { color: var(--mint); font-size: 21px; }
+
+    .chart { display: flex; gap: 6px; margin-top: 10px; }
+    .chart-day { flex: 1; min-width: 0; text-align: center; }
+
+    .bar-area {
+      height: 65px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      width: 57%;
+      min-height: 2px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(var(--cyan), #7397ac);
+    }
+
+    .chart-day small { font-size: 11px; }
+
+    /* O‘chirishni tasdiqlash oynasi */
+    dialog {
+      width: min(390px, 92vw);
+      padding: 24px;
+      color: #f5f2fa;
+      background: #24212f;
+      border: 1px solid #816776;
+      border-radius: 19px;
+      box-shadow: 0 20px 75px #0008;
+    }
+
+    dialog[open] { animation: dialog-in 150ms ease-out; }
+
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    dialog::backdrop {
+      background: #0b0813bf;
+      backdrop-filter: blur(5px);
+    }
+
+    #delete-description {
+      margin-block: 13px 18px;
+      color: #ddd3e3;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .cancel {
+      background: #332e3f;
+      border: 1px solid #544a62;
+    }
+
+    .danger {
+      color: #361523;
+      background: var(--pink);
+      border: 1px solid #ffc3d3;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 780px) {
+      .wrap { width: 94%; }
+      .dashboard { grid-template-columns: 1fr; }
+      .page-heading { flex-wrap: wrap; }
+      .panel { padding: 17px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content { padding: 17px; width: 69%; }
+      .sculpture {
+        right: 0;
+        transform-origin: right center;
+        transform: translateY(-50%) scale(0.7);
+      }
+      .profile > span:last-child { display: none; }
+      td { font-size: 13px; }
+      .category-tag { padding: 3px 4px; font-size: 11px; }
+      .name-col { width: 34%; }
+      .category-col { width: 23%; }
+      .delete-col { width: 35px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main" aria-label="NUMA ULTRA bosh sahifasi">
+        <span class="logo" aria-hidden="true">
+          <span>$</span>
+          <img src="icon.jpg" alt="" onerror="this.hidden = true">
+        </span>
+        <strong>NUMA</strong>
+        <span class="badge">ULTRA</span>
+      </a>
+
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">A</span>
+        <span>Abdurahmon</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div class="page-heading">
+      <div>
+        <h1>Xarajat daftarim</h1>
+        <p id="date-caption"></p>
+      </div>
+
+      <div class="date-tools">
+        <div class="calendar">
+          <button id="previous" type="button" aria-label="Oldingi kun">‹</button>
+          <input id="day" type="date" aria-label="Daftar sanasi">
+          <button id="next" type="button" aria-label="Keyingi kun">›</button>
+        </div>
+        <button id="today" class="quiet" type="button">Bugun</button>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div class="stack">
+        <section class="hero" id="hero" aria-labelledby="daily-heading">
+          <div class="hero-content">
+            <h2 id="daily-heading">Bugungi xarajat</h2>
+            <strong id="balance">0 so‘m</strong>
+            <span id="count">0 ta xarajat</span>
+          </div>
+
+          <div class="sculpture" aria-hidden="true">
+            <div class="wallet">
+              <div class="bank-card"></div>
+              <b>NUMA</b>
+              <div class="clasp"></div>
+            </div>
+            <div class="coin coin-one">✦</div>
+            <div class="coin coin-two">✦</div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="list-heading">
+          <div class="section-heading">
+            <h2 id="list-heading" tabindex="-1">Xarajatlarim</h2>
+            <input
+              id="search"
+              type="search"
+              placeholder="Xarajatni qidirish…"
+              aria-label="Nom yoki kategoriya bo‘yicha qidirish"
+            >
+          </div>
+
+          <table aria-labelledby="list-heading">
+            <colgroup>
+              <col class="name-col">
+              <col class="category-col">
+              <col>
+              <col class="delete-col">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Xarajat nomi</th>
+                <th scope="col">Kategoriya</th>
+                <th scope="col">Summa</th>
+                <th scope="col"><span class="sr-only">O‘chirish</span></th>
+              </tr>
+            </thead>
+            <tbody id="transactions"></tbody>
+          </table>
+
+          <p id="empty" class="empty">Bu kun uchun hali xarajat yozilmagan.</p>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel composer" aria-labelledby="form-heading">
+          <h2 id="form-heading">Xarajat qo‘shish</h2>
+
+          <form id="entry">
+            <label for="amount">Summa (so‘m)</label>
+            <input
+              name="amount" id="amount" type="number" inputmode="numeric"
+              min="1" max="999999999999" step="1" placeholder="25 000" required
+            >
+
+            <label for="title">Nimaga sarflading?</label>
+            <input
+              name="title" id="title" type="text"
+              maxlength="80" placeholder="Masalan, tushlik" required
+            >
+
+            <label for="category">Kategoriya</label>
+            <select name="category" id="category">
+              <option>Ovqat</option>
+              <option>Transport</option>
+              <option>Xarid</option>
+              <option>O‘qish</option>
+              <option>Aloqa</option>
+              <option>Boshqa</option>
+            </select>
+
+            <button class="save" type="submit">＋ Xarajatni saqlash</button>
+          </form>
+
+          <p id="status" role="status"></p>
+        </section>
+
+        <details class="panel">
+          <summary>Xarajatlar tahlili</summary>
+
+          <h3>Kunlik kategoriyalar</h3>
+          <div class="ring" id="ring" aria-hidden="true">
+            <div class="ring-center">
+              <strong id="category-count">0</strong>
+              <small>kategoriya</small>
+            </div>
+          </div>
+          <ul id="breakdown"></ul>
+
+          <h3>Oxirgi 7 kun</h3>
+          <strong id="week-total">0 so‘m</strong>
+          <div class="chart" id="week"></div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <dialog
+    id="delete-dialog"
+    aria-labelledby="delete-heading"
+    aria-describedby="delete-description"
+  >
+    <h2 id="delete-heading">Xarajat o‘chirilsinmi?</h2>
+    <p id="delete-description"></p>
+    <div class="dialog-actions">
+      <button class="cancel" id="cancel-delete" type="button">Bekor qilish</button>
+      <button class="danger" id="confirm-delete" type="button">O‘chirish</button>
+    </div>
+  </dialog>
+
+  <template id="trash-icon">
+    <svg
+      viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.7" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true"
+    >
+      <path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6M14 10v6"></path>
+    </svg>
+  </template>
+
+  <script>
+    "use strict";
+
+    const $ = (selector) => document.querySelector(selector);
+
+    const dayInput = $("#day");
+    const searchInput = $("#search");
+    const form = $("#entry");
+    const statusLine = $("#status");
+    const deleteDialog = $("#delete-dialog");
+
+    // Bu kalit oldingi NUMA versiyasidagi yozuvlarga ham mos.
+    const storagePrefix = "numa.personal.expense.";
+
+    const colors = new Map([
+      ["Ovqat", "#c6acf1"],
+      ["Transport", "#92dce0"],
+      ["Xarid", "#eeacc4"],
+      ["O‘qish", "#a5aff2"],
+      ["Aloqa", "#edce93"],
+      ["Boshqa", "#a3d4bb"]
+    ]);
+
+    const weekdays = ["Ya", "Du", "Se", "Cho", "Pa", "Ju", "Sha"];
+
+    let selectedEntries = [];
+    let pendingDelete = null;
+    let loaded = false;
+
+    function localDay(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function money(value) {
+      const formatted = String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      return `${formatted} so‘m`;
+    }
+
+    function element(tag, text = "", className = "") {
+      const item = document.createElement(tag);
+      item.textContent = text;
+      item.className = className;
+      return item;
+    }
+
+    function colorFor(category) {
+      return colors.get(category) || colors.get("Boshqa");
+    }
+
+    function normalizeText(text) {
+      return text.toLocaleLowerCase().replace(/['ʻ‘’ʼ`]/g, "'");
+    }
+
+    function readWeek(lastDay) {
+      const date = new Date(lastDay + "T12:00:00");
+      date.setDate(date.getDate() - 6);
+
+      const days = new Map();
+
+      for (let index = 0; index < 7; index++) {
+        days.set(localDay(date), {
+          label: weekdays[date.getDay()],
+          total: 0n,
+          entries: []
+        });
+
+        date.setDate(date.getDate() + 1);
+      }
+
+      for (let index = 0; index < localStorage.length; index++) {
+        const key = localStorage.key(index);
+        if (!key || !key.startsWith(storagePrefix)) continue;
+
+        const datePart = key.slice(storagePrefix.length).split(".")[0];
+        const day = days.get(datePart);
+        if (!day) continue;
+
+        const saved = JSON.parse(localStorage.getItem(key));
+
+        if (
+          !saved ||
+          !Number.isSafeInteger(saved.amount) ||
+          saved.amount <= 0 ||
+          typeof saved.title !== "string" ||
+          typeof saved.category !== "string"
+        ) {
+          throw new Error("Yozuvni o‘qib bo‘lmadi.");
+        }
+
+        // Haqiqiy saqlash kaliti bilan aynan shu yozuv o‘chiriladi.
+        day.entries.push({ ...saved, key });
+        day.total += BigInt(saved.amount);
+      }
+
+      return days;
+    }
+
+    function drawList(highlightKey = "") {
+      if (!loaded) return;
+
+      const query = normalizeText(searchInput.value.trim());
+
+      const visible = selectedEntries.filter((entry) => {
+        const text = normalizeText(`${entry.title} ${entry.category}`);
+        return text.includes(query);
+      });
+
+      const list = $("#transactions");
+      const fragment = document.createDocumentFragment();
+
+      for (const entry of visible) {
+        const row = element("tr");
+
+        if (entry.key === highlightKey) {
+          row.classList.add("fresh-row");
+        }
+
+        const name = element("td", entry.title);
+        const category = element("td");
+        const amount = element("td", money(entry.amount));
+        const actions = element("td");
+
+        const tag = element("span", entry.category, "category-tag");
+        tag.style.setProperty("--ink", colorFor(entry.category));
+        category.append(tag);
+
+        const remove = element("button", "", "delete-button");
+        remove.type = "button";
+        remove.title = "Xarajatni o‘chirish";
+        remove.setAttribute(
+          "aria-label",
+          `${entry.title}, ${money(entry.amount)} — o‘chirish`
+        );
+        remove.append($("#trash-icon").content.cloneNode(true));
+        remove.addEventListener("click", () => askDelete(entry));
+
+        actions.append(remove);
+        row.append(name, category, amount, actions);
+        fragment.append(row);
+      }
+
+      list.replaceChildren(fragment);
+
+      const empty = $("#empty");
+      empty.hidden = visible.length > 0;
+      empty.textContent = selectedEntries.length
+        ? "Bu qidiruvga mos xarajat topilmadi."
+        : "Bu kun uchun hali xarajat yozilmagan.";
+    }
+
+    function drawCategories(entries, total) {
+      const amounts = new Map();
+
+      for (const entry of entries) {
+        const previous = amounts.get(entry.category) || 0n;
+        amounts.set(entry.category, previous + BigInt(entry.amount));
+      }
+
+      $("#category-count").textContent = amounts.size;
+
+      const list = $("#breakdown");
+      list.replaceChildren();
+
+      const sorted = [...amounts].sort((a, b) => Number(b[1] - a[1]));
+      const sectors = [];
+      let cumulative = 0n;
+
+      for (const [category, amount] of sorted) {
+        const color = colorFor(category);
+        const start = Number(cumulative * 36000n / total) / 100;
+
+        cumulative += amount;
+
+        const end = Number(cumulative * 36000n / total) / 100;
+        sectors.push(`${color} ${start}deg ${end}deg`);
+
+        const row = element("li");
+        const dot = element("span", "", "dot");
+        dot.style.background = color;
+
+        row.append(
+          dot,
+          element("span", category),
+          element("strong", money(amount))
+        );
+
+        list.append(row);
+      }
+
+      $("#ring").style.background = sectors.length
+        ? `conic-gradient(${sectors.join(", ")})`
+        : "";
+    }
+
+    function drawWeek(days) {
+      let maximum = 0n;
+      let total = 0n;
+
+      for (const day of days.values()) {
+        if (day.total > maximum) maximum = day.total;
+        total += day.total;
+      }
+
+      const chart = $("#week");
+      chart.replaceChildren();
+
+      for (const [date, day] of days) {
+        const column = element("div", "", "chart-day");
+
+        column.title = `${date} · ${money(day.total)}`;
+        column.setAttribute("role", "img");
+        column.setAttribute("aria-label", column.title);
+
+        const area = element("div", "", "bar-area");
+        const bar = element("div", "", "bar");
+        const height = maximum ? Number(day.total * 100n / maximum) : 0;
+
+        bar.style.height = `${height}%`;
+        area.append(bar);
+        column.append(area, element("small", day.label));
+        chart.append(column);
+      }
+
+      $("#week-total").textContent = money(total);
+    }
+
+    function render(highlightKey = "") {
+      if (!dayInput.value) dayInput.value = localDay();
+
+      const date = dayInput.value;
+      const selectedDate = new Date(date + "T12:00:00");
+
+      $("#date-caption").textContent = new Intl.DateTimeFormat("uz-Latn-UZ", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(selectedDate);
+
+      $("#daily-heading").textContent = date === localDay()
+        ? "Bugungi xarajat"
+        : "Tanlangan kundagi xarajat";
+
+      try {
+        const days = readWeek(date);
+        const current = days.get(date);
+
+        selectedEntries = current.entries.sort((a, b) => b.created - a.created);
+        loaded = true;
+
+        $("#balance").textContent = money(current.total);
+        $("#count").textContent = `${selectedEntries.length} ta xarajat`;
+
+        drawList(highlightKey);
+        drawCategories(selectedEntries, current.total);
+        drawWeek(days);
+        return true;
+      } catch {
+        loaded = false;
+        selectedEntries = [];
+
+        $("#balance").textContent = "—";
+        $("#count").textContent = "Yozuvlarni o‘qib bo‘lmadi";
+        $("#transactions").replaceChildren();
+        $("#empty").hidden = true;
+        $("#ring").style.background = "";
+        $("#category-count").textContent = "—";
+        $("#breakdown").replaceChildren();
+        $("#week").replaceChildren();
+        $("#week-total").textContent = "—";
+        statusLine.textContent = "Brauzerda saqlangan daftarni o‘qib bo‘lmadi.";
+        return false;
+      }
+    }
+
+    function selectDay(date) {
+      dayInput.value = date || localDay();
+      searchInput.value = "";
+      statusLine.textContent = "";
+      render();
+    }
+
+    function shiftDay(offset) {
+      const date = new Date(dayInput.value + "T12:00:00");
+      date.setDate(date.getDate() + offset);
+      selectDay(localDay(date));
+    }
+
+    $("#previous").addEventListener("click", () => shiftDay(-1));
+    $("#next").addEventListener("click", () => shiftDay(1));
+    $("#today").addEventListener("click", () => selectDay(localDay()));
+
+    dayInput.addEventListener("change", () => selectDay(dayInput.value));
+    searchInput.addEventListener("input", () => drawList());
+
+    // Yangi xarajatni saqlash.
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const fields = form.elements;
+      fields.title.value = fields.title.value.trim();
+      if (!form.reportValidity()) return;
+
+      const entry = {
+        title: fields.title.value,
+        amount: fields.amount.valueAsNumber,
+        category: fields.category.value,
+        created: Date.now()
+      };
+
+      let key;
+
+      try {
+        const id = crypto.getRandomValues(new Uint32Array(2)).join("-");
+        key = `${storagePrefix}${dayInput.value}.${id}`;
+        localStorage.setItem(key, JSON.stringify(entry));
+      } catch {
+        statusLine.textContent =
+          "Saqlab bo‘lmadi. Brauzerda mahalliy saqlashga ruxsat borligini tekshir.";
+        return;
+      }
+
+      fields.amount.value = "";
+      fields.title.value = "";
+      searchInput.value = "";
+
+      if (render(key)) {
+        statusLine.textContent = `${entry.title} — ${money(entry.amount)} saqlandi.`;
+      }
+
+      fields.amount.focus();
+    });
+
+    // O‘chirish avval ism va summani ko‘rsatib tasdiq so‘raydi.
+    function askDelete(entry) {
+      pendingDelete = entry;
+
+      $("#delete-description").textContent =
+        `“${entry.title}” · ${entry.category} · ${money(entry.amount)}`;
+
+      deleteDialog.showModal();
+      $("#cancel-delete").focus();
+    }
+
+    $("#cancel-delete").addEventListener("click", () => deleteDialog.close());
+
+    deleteDialog.addEventListener("close", () => {
+      pendingDelete = null;
+    });
+
+    $("#confirm-delete").addEventListener("click", () => {
+      if (!pendingDelete) return;
+
+      const entry = pendingDelete;
+      let existed;
+
+      try {
+        existed = localStorage.getItem(entry.key) !== null;
+        localStorage.removeItem(entry.key);
+      } catch {
+        $("#delete-description").textContent =
+          `“${entry.title}” o‘chirilmadi. Qayta urinib ko‘r.`;
+        return;
+      }
+
+      deleteDialog.close();
+
+      if (render()) {
+        statusLine.textContent = existed
+          ? `${entry.title} — ${money(entry.amount)} o‘chirildi.`
+          : "Bu yozuv boshqa oynada allaqachon o‘chirilgan.";
+      }
+
+      $("#list-heading").focus();
+    });
+
+    // Boshqa oynada kiritilgan yoki o‘chirilgan yozuvni ham aks ettiradi.
+    window.addEventListener("storage", (event) => {
+      if (event.key === null || event.key.startsWith(storagePrefix)) {
+        render();
+      }
+    });
+
+    const hero = $("#hero");
+    const sculpture = $(".sculpture");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+
+      const rect = hero.getBoundingClientRect();
+      const position = (event.clientX - rect.left) / rect.width;
+      sculpture.style.setProperty("--angle", `${position * 16 - 8}deg`);
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      sculpture.style.removeProperty("--angle");
+    });
+
+    selectDay(localDay());
+  </script>
+</body>
+</html>
